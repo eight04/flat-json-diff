@@ -267,3 +267,12 @@ test("no delete + isAtomic", () => {
   assert.deepEqual(result, expected);
 });
 
+test("CWE-1321", () => {
+  const before = { title: 'foo' };
+  const after = JSON.parse('{"title":"foo","__proto__":{"viaPatch":"marker"}}');
+  const changes = diff(before, after);
+  assert.throws(() => {
+    applyPatch(before, changes);
+    assert.equal(({}).viaPatch, "marker");
+  })
+});
