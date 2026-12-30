@@ -69,14 +69,14 @@ However, the returned object can still contain unsafe keys. For example:
 
 ```
 const r = parse(`.foo = {"__proto__": {"marker": "value"}}`);
-r.foo.__proto__.marker // "value"
+console.log(r.foo.__proto__.marker); // value
 ```
 
 The stringifier can also produce a string that can be parsed to an object with unsafe keys. For example:
 
 ```
 const unsafeJson = JSON.parse('{"__proto__":{"marker":"value"}}');
-stringify(unsafeJson)); // .__proto__.marker = "value"
+console.log(stringify(unsafeJson)); // .__proto__.marker = "value"
 ```
 
 You still have to guard them when using the returned object or the stringified patch if your source is not safe.
