@@ -65,14 +65,14 @@ CWE-1321
 
 This library throws an error when applying a patch that modifies `__proto__`, `constructor`, or `prototype` keys. This is to prevent prototype pollution attacks.
 
-However, the returned object can still contain unsafe keys. For example:
+However, the returned object from `parse` can still contain unsafe keys. For example:
 
 ```
 const r = parse(`.foo = {"__proto__": {"marker": "value"}}`);
 console.log(r.foo.__proto__.marker); // value
 ```
 
-The stringifier can also produce a string that can be parsed to an object with unsafe keys. For example:
+`stringify` can also produce a string that can be parsed to an object with unsafe keys. For example:
 
 ```
 const unsafeJson = JSON.parse('{"__proto__":{"marker":"value"}}');
