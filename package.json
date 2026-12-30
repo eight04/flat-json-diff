@@ -28,9 +28,10 @@
     "url": "git+https://github.com/eight04/flat-json-diff.git"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "dts-buddy": "^0.8.3",
-    "eslint": "^9.20.1",
-    "eslint-plugin-compat": "^6.0.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-compat": "^7.0.2",
     "shx": "^0.4.0",
     "typescript": "^6.0.3"
   },
