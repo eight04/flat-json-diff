@@ -7,9 +7,9 @@ declare module 'flat-json-diff' {
 	 * @returns - The patch object or null if no changes.
 	 */
 	export function diff(before: any, after: any, { noDelete, context, ...options }?: {
-		noDelete?: boolean;
-		context?: number;
-		isAtomic?: (obj: any) => boolean;
+		noDelete?: boolean | undefined;
+		context?: number | undefined;
+		isAtomic?: ((obj: any) => boolean) | undefined;
 	}): Patch | null;
 	/**
 	 * Apply a patch to a JSON object
@@ -18,8 +18,8 @@ declare module 'flat-json-diff' {
 	 * @param {Object} options - Options for applying the patch.
 	 * @returns - The modified JSON object after applying the patch. This is not the same object as the input.
 	 */
-	export function applyPatch(obj: any[] | any, patch: Patch, { fuzzFactor }?: {
-		fuzzFactor?: number;
+	export function applyPatch(obj: any[] | Object, patch: Patch, { fuzzFactor }?: {
+		fuzzFactor?: number | undefined;
 	}): any;
 	/**
 	 * Flatten an object or array to a diff-friendly string representation.
@@ -28,7 +28,7 @@ declare module 'flat-json-diff' {
 	 * @returns - The flattened string representation.
 	 */
 	export function stringify(obj: any, { isAtomic }?: {
-		isAtomic?: (obj: any) => boolean;
+		isAtomic?: ((obj: any) => boolean) | undefined;
 	}): string;
 	/**
 	 * Parse a flattened diff-friendly string representation back to an object or array.
@@ -37,7 +37,7 @@ declare module 'flat-json-diff' {
 	 * @returns - The reconstructed object or array.
 	 */
 	export function parse(str: string, { noDelete }?: {
-		noDelete?: boolean;
+		noDelete?: boolean | undefined;
 	}): any;
 	export type Patch = {
 		/**
@@ -47,7 +47,7 @@ declare module 'flat-json-diff' {
 		/**
 		 * - The options used to create the patch.
 		 */
-		options: any;
+		options: Object;
 	};
 
 	export {};
