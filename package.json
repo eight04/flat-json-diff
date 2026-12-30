@@ -58,7 +58,7 @@
     }
   },
   "dependencies": {
-    "diff": "^8.0.2",
-    "safe-stable-stringify": "^2.5.0"
+    "diff": "^10.0.1",
+    "safe-stable-stringify": "^3.0.1"
   }
 }
