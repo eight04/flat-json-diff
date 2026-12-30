@@ -115,6 +115,10 @@ When diffing arrays, it should calculate the smallest changes between two arrays
 Changelog
 ---------
 
+* 0.2.0 (Dec 30, 2026)
+
+  - Bump dependencies.
+
 * 0.1.2 (Dec 30, 2026)
 
   - **Fix: CWE-1321, disallow writing to inherited properties when applying a patch.**
