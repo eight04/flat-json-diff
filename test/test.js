@@ -267,3 +267,18 @@ test("no delete + isAtomic", () => {
   assert.deepEqual(result, expected);
 });
 
+test("CWE-1321: unsafe key", () => {
+  const before = { title: 'foo' };
+  const after = JSON.parse('{"title":"foo","__proto__":{"viaPatch":"marker"}}');
+  const changes = diff(before, after);
+  assert.throws(() => applyPatch(before, changes), /Unsafe key: __proto__/);
+  assert.equal(({}).viaPatch, undefined);
+});
+
+test("CWE-1321: inherited property", () => {
+  const before = { title: 'foo' };
+  const after = JSON.parse('{"title":"foo","toString":{"viaPatch":"marker"}}');
+  const changes = diff(before, after);
+  assert.throws(() => applyPatch(before, changes), /Write to inherited property: toString/);
+  assert.equal(({}).toString.viaPatch, undefined);
+});
